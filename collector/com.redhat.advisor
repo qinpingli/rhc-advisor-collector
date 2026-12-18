@@ -138,13 +138,12 @@ class RHCAdvisorCollectorConfig:
     ever read these attributes off "client_config" (never anything from
     insights.client itself), so this supplies just them, all inert:
 
-    - insights/collect.py:                            cmd_timeout, obfuscate
+    - insights/collect.py:                             obfuscate
     - insights/cleaner/__init__.py (Cleaner.__init__): obfuscation_list
-    - insights/specs/datasources/client_metadata.py:  ansible_host,
+    - insights/specs/datasources/client_metadata.py:   ansible_host,
                                                        username, password,
                                                        offline, display_name,
                                                        obfuscation_list
-    - insights/specs/datasources/pcp.py:              ros_collect
     """
 
     def __init__(self, path=CONFIG_FILE):
@@ -215,8 +214,8 @@ def collect(client_config):
 
 def _main(argv=None):
     """
-    Entry point implementing the Collector executable contract
-    (rhc/doc/COLLECTORS.md): exactly one subcommand, collect.
+    Minimal entry point implementing exactly the Collector executable contract
+    (rhc/doc/COLLECTORS.md): one subcommand, collect.
     """
     argv = sys.argv[1:] if argv is None else argv
     prog = sys.argv[0] if sys.argv else __file__
